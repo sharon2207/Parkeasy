@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}ParkEase — Parking Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">Smart parking management</div>
+        <h1>Parking Dashboard</h1>
+        <p>Live availability, filter slots and reserve a space in seconds.</p>
+    </div>
+    <a class="btn-secondary" href="/bookings" id="view-bookings">View my bookings</a>
+</div>
+
+<section class="stats-grid" aria-label="Parking statistics">
+    <div class="stat-card"><div class="stat-label">Total Slots</div><div class="stat-value" id="stat-total">–</div></div>
+    <div class="stat-card available"><div class="stat-label">Available</div><div class="stat-value" id="stat-available">–</div></div>
+    <div class="stat-card reserved"><div class="stat-label">Reserved</div><div class="stat-value" id="stat-reserved">–</div></div>
+    <div class="stat-card occupied"><div class="stat-label">Occupied</div><div class="stat-value" id="stat-occupied">–</div></div>
+    <div class="stat-card maintenance"><div class="stat-label">Maintenance</div><div class="stat-value" id="stat-maintenance">–</div></div>
+</section>
+
+<section class="panel">
+    <h2>Find a parking slot</h2>
+    <p class="panel-subtitle">Combine filters to narrow down the results.</p>
+    <div class="filter-row">
+        <div class="field">
+            <label for="filter-vehicle-type">Vehicle type</label>
+            <select id="filter-vehicle-type">
+                <option value="">All types</option>
+                <option value="Car">Car</option>
+                <option value="Bike">Bike</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="filter-status">Status</label>
+            <select id="filter-status">
+                <option value="">All statuses</option>
+                <option value="Available">Available</option>
+                <option value="Reserved">Reserved</option>
+                <option value="Occupied">Occupied</option>
+                <option value="Maintenance">Maintenance</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="filter-slot-id">Slot ID</label>
+            <input id="filter-slot-id" type="text" placeholder="e.g. A03">
+        </div>
+        <button class="btn-primary" id="apply-filters">Apply filters</button>
+        <button class="btn-ghost" id="clear-filters">Clear</button>
+    </div>
+</section>
+
+<div id="booking-confirmation" class="confirmation" role="alert">
+    <strong>Booking confirmed!</strong> Your booking ID is <code id="booking-id">–</code>.
+    <a href="/bookings" class="btn-secondary" style="margin-left:12px;">View booking</a>
+</div>
+
+<section>
+    <div class="page-heading">
+        <h2 style="margin:0;">Parking slots</h2>
+        <span id="slot-count" style="color:var(--muted);font-size:14px;">Loading…</span>
+    </div>
+    <div id="slot-grid" class="slot-grid"></div>
+</section>
+
+<div id="booking-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
+    <div class="modal">
+        <h2 id="booking-modal-title">Reserve a slot</h2>
+        <p>Slot <strong id="modal-slot-label">–</strong> · <span id="modal-rate-label">–</span> per hour</p>
+        <div id="booking-error" class="form-error" role="alert"></div>
+        <form id="booking-form" novalidate>
+            <input type="hidden" id="modal-slot-id">
+            <div class="field">
+                <label for="modal-vehicle-type">Vehicle type</label>
+                <select id="modal-vehicle-type">
+                    <option value="Car">Car</option>
+                    <option value="Bike">Bike</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="modal-vehicle-no">Vehicle registration number</label>
+                <input id="modal-vehicle-no" type="text" placeholder="KA03AB1234" autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="modal-duration">Duration (hours, 1–12)</label>
+                <input id="modal-duration" type="number" min="1" max="12" step="1" value="2">
+            </div>
+            <div class="field">
+                <label for="modal-estimate">Estimated charge</label>
+                <input id="modal-estimate" type="text" value="₹0" readonly>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-ghost" id="close-booking-modal">Cancel</button>
+                <button type="submit" class="btn-primary" id="submit-booking">Confirm booking</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.db
+application/database/park_ease.db
+node_modules/
+playwright-report/
+test-results/
+*.log

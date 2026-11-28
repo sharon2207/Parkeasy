@@ -1,0 +1,155 @@
+{
+  "info": {
+    "name": "ParkEase_API_Collection",
+    "description": "Manual and automated API tests for the ParkEase Smart Parking Management System. Set the baseUrl variable to http://127.0.0.1:5000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:5000" },
+    { "key": "slotId", "value": "A03" },
+    { "key": "bookingId", "value": "PE-1001" },
+    { "key": "vehicleNo", "value": "KA03AB1234" }
+  ],
+  "item": [
+    {
+      "name": "Health & Dashboard",
+      "item": [
+        {
+          "name": "Health check",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/health" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Service is ParkEase', () => pm.expect(pm.response.json().service).to.eql('ParkEase'));"] } }]
+        },
+        {
+          "name": "Get parking statistics",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/stats" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Total slots is 8', () => pm.expect(pm.response.json().total_slots).to.eql(8));", "pm.test('All status keys present', () => ['Available','Reserved','Occupied','Maintenance'].forEach(k => pm.expect(pm.response.json()).to.have.property(k)));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Slots",
+      "item": [
+        {
+          "name": "Get all slots",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/slots" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Eight slots returned', () => pm.expect(pm.response.json().slots.length).to.eql(8));", "pm.test('Slots have status', () => pm.response.json().slots.forEach(s => pm.expect(s).to.have.property('status')));"] } }]
+        },
+        {
+          "name": "Get slot by ID",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/slots/{{slotId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Slot ID matches', () => pm.expect(pm.response.json().slot_id).to.eql(pm.collectionVariables.get('slotId')));"] } }]
+        },
+        {
+          "name": "Filter slots by Bike and Available",
+          "request": { "method": "GET", "header": [], "url": { "raw": "{{baseUrl}}/api/slots?vehicle_type=Bike&status=Available", "host": ["{{baseUrl}}"], "query": [{ "key": "vehicle_type", "value": "Bike" }, { "key": "status", "value": "Available" }] } },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Only available bike slots', () => pm.response.json().slots.forEach(s => { pm.expect(s.slot_type).to.eql('Bike'); pm.expect(s.status).to.eql('Available'); }));"] } }]
+        },
+        {
+          "name": "Slot not found",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/slots/Z99" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));", "pm.test('Error code SLOT_NOT_FOUND', () => pm.expect(pm.response.json().code).to.eql('SLOT_NOT_FOUND'));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Bookings - Positive",
+      "item": [
+        {
+          "name": "Create booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"slot_id\": \"A03\",\n  \"vehicle_type\": \"Car\",\n  \"vehicle_no\": \"KA03AB1234\",\n  \"duration_hours\": 2\n}", "options": { "raw": { "language": "json" } } },
+            "url": "{{baseUrl}}/api/bookings"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 201', () => pm.response.to.have.status(201));", "const body = pm.response.json();", "pm.test('Booking ID generated', () => pm.expect(body.booking.booking_id).to.match(/^PE-\\d+$/));", "pm.test('Amount is 100', () => pm.expect(body.booking.amount).to.eql(100));", "pm.collectionVariables.set('bookingId', body.booking.booking_id);"] } }]
+        },
+        {
+          "name": "Get booking by ID",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/bookings/{{bookingId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Booking ID matches', () => pm.expect(pm.response.json().booking_id).to.eql(pm.collectionVariables.get('bookingId')));", "pm.test('Status is Confirmed', () => pm.expect(pm.response.json().status).to.eql('Confirmed'));"] } }]
+        },
+        {
+          "name": "Get all bookings",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/bookings" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Bookings array returned', () => pm.expect(pm.response.json().bookings).to.be.an('array'));"] } }]
+        },
+        {
+          "name": "Filter bookings by vehicle number",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/bookings?vehicle_no=KA03AB1234" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('All results match vehicle', () => pm.response.json().bookings.forEach(b => pm.expect(b.vehicle_no).to.eql('KA03AB1234')));"] } }]
+        },
+        {
+          "name": "Cancel booking",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/bookings/{{bookingId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Booking is Cancelled', () => pm.expect(pm.response.json().booking.status).to.eql('Cancelled'));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Bookings - Negative",
+      "item": [
+        {
+          "name": "Invalid vehicle number",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"slot_id\": \"A01\",\n  \"vehicle_type\": \"Car\",\n  \"vehicle_no\": \"123\",\n  \"duration_hours\": 1\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/bookings" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 400', () => pm.response.to.have.status(400));", "pm.test('Invalid vehicle code', () => pm.expect(pm.response.json().code).to.eql('INVALID_VEHICLE_NO'));"] } }]
+        },
+        {
+          "name": "Vehicle type mismatch",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"slot_id\": \"A03\",\n  \"vehicle_type\": \"Bike\",\n  \"vehicle_no\": \"MH12CD5678\",\n  \"duration_hours\": 1\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/bookings" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 409', () => pm.response.to.have.status(409));", "pm.test('Mismatch code', () => pm.expect(pm.response.json().code).to.eql('VEHICLE_TYPE_MISMATCH'));"] } }]
+        },
+        {
+          "name": "Reserved slot conflict",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"slot_id\": \"A02\",\n  \"vehicle_type\": \"Car\",\n  \"vehicle_no\": \"KA03AB1234\",\n  \"duration_hours\": 1\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/bookings" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 409', () => pm.response.to.have.status(409));", "pm.test('Conflict code', () => pm.expect(pm.response.json().code).to.eql('SLOT_CONFLICT'));"] } }]
+        },
+        {
+          "name": "Maintenance slot",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"slot_id\": \"A04\",\n  \"vehicle_type\": \"Car\",\n  \"vehicle_no\": \"KA03AB1234\",\n  \"duration_hours\": 1\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/bookings" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 409', () => pm.response.to.have.status(409));", "pm.test('Maintenance code', () => pm.expect(pm.response.json().code).to.eql('SLOT_MAINTENANCE'));"] } }]
+        },
+        {
+          "name": "Zero duration",
+          "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"slot_id\": \"A01\",\n  \"vehicle_type\": \"Car\",\n  \"vehicle_no\": \"KA03AB1234\",\n  \"duration_hours\": 0\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/bookings" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 400', () => pm.response.to.have.status(400));", "pm.test('Duration code', () => pm.expect(pm.response.json().code).to.eql('INVALID_DURATION'));"] } }]
+        },
+        {
+          "name": "Cancel same booking twice",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/bookings/{{bookingId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 409', () => pm.response.to.have.status(409));", "pm.test('Already cancelled code', () => pm.expect(pm.response.json().code).to.eql('ALREADY_CANCELLED'));"] } }]
+        },
+        {
+          "name": "Cancel unknown booking",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/bookings/PE-9999" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));", "pm.test('Not found code', () => pm.expect(pm.response.json().code).to.eql('BOOKING_NOT_FOUND'));"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Set slot status to Maintenance",
+          "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"Maintenance\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/slots/{{slotId}}/status" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Slot status updated', () => pm.expect(pm.response.json().slot.status).to.eql('Maintenance'));"] } }]
+        },
+        {
+          "name": "Update hourly rate",
+          "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"hourly_rate\": 60\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/slots/{{slotId}}/rate" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));", "pm.test('Rate updated', () => pm.expect(pm.response.json().slot.hourly_rate).to.eql(60));"] } }]
+        },
+        {
+          "name": "Invalid status value",
+          "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"status\": \"Broken\"\n}", "options": { "raw": { "language": "json" } } }, "url": "{{baseUrl}}/api/slots/{{slotId}}/status" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 400', () => pm.response.to.have.status(400));", "pm.test('Invalid status code', () => pm.expect(pm.response.json().code).to.eql('INVALID_STATUS'));"] } }]
+        },
+        {
+          "name": "Reset test data",
+          "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/api/test/reset" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }]
+        }
+      ]
+    }
+  ]
+}

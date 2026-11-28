@@ -1,0 +1,362 @@
+[
+  {
+    "tc_id": "TC-001",
+    "actual": "HTTP 200, dashboard markup present",
+    "status": "Pass",
+    "layer": "UI",
+    "evidence": "GET /",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-002",
+    "actual": "stats={'Available': 5, 'Maintenance': 1, 'Occupied': 1, 'Reserved': 1, 'total_slots': 8}",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "GET /api/stats",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-003",
+    "actual": "Car slots=['A01', 'A02', 'A03', 'A04']",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-004",
+    "actual": "Bike+Available=['B02', 'B03', 'B04']",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-005",
+    "actual": "slot_id=A0 -> ['A01', 'A02', 'A03', 'A04']",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-006",
+    "actual": "count=0",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-007",
+    "actual": "201; booking_id=PE-1001",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-008",
+    "actual": "201; booking_id=PE-1002; amount=60",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-009",
+    "actual": "second booking_id=PE-1003",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-010",
+    "actual": "PE-1001 amount=100",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-011",
+    "actual": "PE-1002 amount=60",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-012",
+    "actual": "Missing vehicle_no -> 400 INVALID_VEHICLE_NO",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "UI-level empty-field validation is covered by Selenium",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-013",
+    "actual": "400 INVALID_VEHICLE_NO",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-014",
+    "actual": "409 VEHICLE_TYPE_MISMATCH",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-015",
+    "actual": "409 SLOT_CONFLICT",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-016",
+    "actual": "409 SLOT_MAINTENANCE",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-017",
+    "actual": "409 SLOT_OCCUPIED",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-018",
+    "actual": "400 INVALID_DURATION",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-019",
+    "actual": "400 INVALID_DURATION",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-020",
+    "actual": "400 INVALID_DURATION",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-021",
+    "actual": "409 SLOT_CONFLICT",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-022",
+    "actual": "404 SLOT_NOT_FOUND",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-023",
+    "actual": "duration=1 -> 201, amount=50",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-024",
+    "actual": "duration=12 -> 201, amount=240",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-025",
+    "actual": "400 INVALID_DURATION",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-026",
+    "actual": "6 records; PE-1000=True, PE-1001=True",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-027",
+    "actual": "matched 1 records, all KA03AB1234",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-028",
+    "actual": "200; status=Cancelled; A02=Available",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-029",
+    "actual": "409 ALREADY_CANCELLED",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-030",
+    "actual": "404 BOOKING_NOT_FOUND",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-031",
+    "actual": "API status=Cancelled; DB row exists=True; cancelled_at set=True",
+    "status": "Pass",
+    "layer": "DB",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-032",
+    "actual": "PATCH=200; booking=409 SLOT_MAINTENANCE",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-033",
+    "actual": "PUT=200; booked amount=50",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-034",
+    "actual": "status=400 INVALID_STATUS; rate=400 INVALID_RATE",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-035",
+    "actual": "409 SLOT_BUSY",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-036",
+    "actual": "slot=A03, vehicle=KA03AB1234, duration=2, amount=100, status=Confirmed",
+    "status": "Pass",
+    "layer": "DB",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-037",
+    "actual": "DB status=Cancelled; A02 effective status=Available",
+    "status": "Pass",
+    "layer": "DB",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-038",
+    "actual": "parallel status codes=[201, 409]; winner=PE-1007",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "One request succeeded, one was rejected",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-039",
+    "actual": "stats before=5 available; booked PE-1001; DB status=Confirmed; cancelled->200; A03=Available",
+    "status": "Pass",
+    "layer": "Integration",
+    "evidence": "E2E: dashboard -> book -> API/SQL verify -> cancel -> release",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-040",
+    "actual": "booking=201, cancel=200, stats={'Available': 5, 'Maintenance': 1, 'Occupied': 1, 'Reserved': 1, 'total_slots': 8}, records=3",
+    "status": "Pass",
+    "layer": "Regression",
+    "evidence": "",
+    "executed_at": "2026-11-28T12:30:49"
+  },
+  {
+    "tc_id": "TC-041",
+    "actual": "Selenium Java: 5 tests, 0 failures, 0 errors in headless Chrome; Cucumber: 2 scenarios passed. Covered dashboard stats, Bike+Available filter, empty vehicle validation, booking confirmation and cancellation, and admin maintenance update.",
+    "status": "Pass",
+    "layer": "UI",
+    "evidence": "selenium-java/automated-tests/target/surefire-reports; screenshots/",
+    "executed_at": "2026-11-28T12:53:00"
+  },
+  {
+    "tc_id": "TC-012-UI",
+    "actual": "Empty vehicle number shows 'Enter a valid registration number' and keeps the booking modal open.",
+    "status": "Pass",
+    "layer": "UI",
+    "evidence": "ParkEaseSeleniumTest.emptyVehicleNumberShowsValidationError",
+    "executed_at": "2026-11-28T12:53:00"
+  },
+  {
+    "tc_id": "TC-042",
+    "actual": "REST Assured: 4 tests, 0 failures, 0 errors.",
+    "status": "Pass",
+    "layer": "API",
+    "evidence": "rest-assured/api-tests/target/surefire-reports",
+    "executed_at": "2026-11-28T12:53:00"
+  },
+  {
+    "tc_id": "TC-043",
+    "actual": "Cucumber: 2 scenarios, 0 failures, 0 errors.",
+    "status": "Pass",
+    "layer": "BDD",
+    "evidence": "cucumber-bdd/features/parking_reservation.feature",
+    "executed_at": "2026-11-28T12:53:00"
+  },
+  {
+    "tc_id": "TC-044",
+    "actual": "Playwright: 3 passed, 0 failed, 0 skipped in Chrome.",
+    "status": "Pass",
+    "layer": "UI",
+    "evidence": "playwright/playwright-results.json",
+    "executed_at": "2026-11-28T12:53:00"
+  }
+]

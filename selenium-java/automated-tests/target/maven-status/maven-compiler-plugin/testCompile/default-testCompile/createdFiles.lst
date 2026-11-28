@@ -1,0 +1,3 @@
+com\parkease\qa\CucumberTest.class
+com\parkease\qa\steps\ParkingSteps.class
+com\parkease\qa\ParkEaseSeleniumTest.class

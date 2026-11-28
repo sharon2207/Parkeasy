@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}ParkEase — Admin Console{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">Operations</div>
+        <h1>Admin Console</h1>
+        <p>Manage slot status, pricing and monitor every reservation.</p>
+    </div>
+    <span id="admin-updated" style="color:var(--muted);font-size:13px;"></span>
+</div>
+
+<section class="stats-grid" aria-label="Parking statistics">
+    <div class="stat-card"><div class="stat-label">Total Slots</div><div class="stat-value" id="admin-stat-total">–</div></div>
+    <div class="stat-card available"><div class="stat-label">Available</div><div class="stat-value" id="admin-stat-available">–</div></div>
+    <div class="stat-card reserved"><div class="stat-label">Reserved</div><div class="stat-value" id="admin-stat-reserved">–</div></div>
+    <div class="stat-card occupied"><div class="stat-label">Occupied</div><div class="stat-value" id="admin-stat-occupied">–</div></div>
+    <div class="stat-card maintenance"><div class="stat-label">Maintenance</div><div class="stat-value" id="admin-stat-maintenance">–</div></div>
+</section>
+
+<section class="panel">
+    <h2>Parking slots</h2>
+    <p class="panel-subtitle">Change a status or hourly rate, then click Save. A slot with an active booking cannot be set to Available.</p>
+    <div id="admin-slot-message" class="form-error" role="alert"></div>
+    <div class="table-wrap">
+        <table id="admin-slots-table">
+            <thead>
+                <tr><th>Slot</th><th>Type</th><th>Current status</th><th>Change status</th><th>Rate (₹/hr)</th><th>Action</th></tr>
+            </thead>
+            <tbody id="admin-slots-body"></tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>All bookings</h2>
+    <div class="table-wrap">
+        <table id="admin-bookings-table">
+            <thead>
+                <tr><th>Booking ID</th><th>Slot</th><th>Vehicle</th><th>Duration</th><th>Amount</th><th>Status</th></tr>
+            </thead>
+            <tbody id="admin-bookings-body"></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

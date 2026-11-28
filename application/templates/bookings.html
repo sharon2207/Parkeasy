@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}ParkEase — My Bookings{% endblock %}
+{% block content %}
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">Reservation history</div>
+        <h1>My Bookings</h1>
+        <p>Review reservations and cancel an active booking to release the slot.</p>
+    </div>
+    <a class="btn-secondary" href="/">Back to dashboard</a>
+</div>
+
+<section class="panel">
+    <h2>Booking records</h2>
+    <p class="panel-subtitle">Cancelled bookings remain here for audit history.</p>
+    <div class="filter-row" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto;">
+        <div class="field">
+            <label for="booking-filter-vehicle">Vehicle number</label>
+            <input id="booking-filter-vehicle" type="text" placeholder="KA03AB1234">
+        </div>
+        <div class="field">
+            <label for="booking-filter-status">Status</label>
+            <select id="booking-filter-status">
+                <option value="">All statuses</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Completed">Completed</option>
+                <option value="Expired">Expired</option>
+            </select>
+        </div>
+        <button class="btn-primary" id="booking-apply-filters">Apply filters</button>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="page-heading">
+        <h2 style="margin:0;">All reservations</h2>
+        <span id="booking-count" style="color:var(--muted);font-size:14px;">Loading…</span>
+    </div>
+    <p id="cancel-message" class="form-error" role="alert"></p>
+    <div class="table-wrap">
+        <table id="bookings-table">
+            <thead>
+                <tr>
+                    <th>Booking ID</th><th>Slot</th><th>Vehicle</th><th>Type</th>
+                    <th>Duration</th><th>Amount</th><th>Status</th><th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="bookings-body"></tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+<script src="{{ url_for('static', filename='js/bookings.js') }}"></script>
+{% endblock %}

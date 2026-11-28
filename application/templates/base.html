@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ParkEase{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/" id="brand-link">
+                <span class="brand-mark">P</span>
+                <span>ParkEase</span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="/" id="nav-dashboard" class="{{ 'active' if active_page == 'dashboard' else '' }}">Dashboard</a>
+                <a href="/bookings" id="nav-bookings" class="{{ 'active' if active_page == 'bookings' else '' }}">My Bookings</a>
+                <a href="/admin" id="nav-admin" class="{{ 'active' if active_page == 'admin' else '' }}">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        {% block content %}{% endblock %}
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>
